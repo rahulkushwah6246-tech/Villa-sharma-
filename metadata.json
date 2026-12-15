@@ -1,0 +1,6 @@
+{
+  "name": "Indra Nagar 3D",
+  "description": "A 3D open-world Indian city game built with Three.js featuring a modern Indian house compound with swimming pool, wide city roads, stunt ramps, a third-person character in a light green shirt, jeans, white cap and gamcha scarf, mobile touch controls, and a circular mini-map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
