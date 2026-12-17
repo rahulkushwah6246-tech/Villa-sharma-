@@ -17,9 +17,11 @@ import {
 import { CheatPhoneModal } from './components/CheatPhoneModal';
 import { MiniMap } from './components/MiniMap';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { PrivacyPolicyView } from './components/PrivacyPolicyView';
 import { ShopHotelModal, type CityModalKind } from './components/ShopHotelModal';
 import { TouchControls, type DrivingControlKey } from './components/TouchControls';
 import { CityGameEngine } from './game/CityGameEngine';
+
 import type {
   CheatExecutionResult,
   FoodItemId,
@@ -29,6 +31,17 @@ import type {
   TapriItemId,
   WorldLayout,
 } from './game/types';
+
+function checkPrivacyRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const { pathname, search, hash } = window.location;
+  const params = new URLSearchParams(search);
+  return (
+    /\/privacy(?:-policy)?(?:\.html)?\/?$/i.test(pathname) ||
+    params.has('privacy') ||
+    /^#\/?privacy(?:-policy)?$/i.test(hash)
+  );
+}
 
 const INITIAL_HUD: HudSnapshot = {
   playerX: -2.4,
@@ -95,6 +108,37 @@ const INITIAL_HUD: HudSnapshot = {
 };
 
 export default function App() {
+  const [showPrivacy, setShowPrivacy] = useState<boolean>(() => checkPrivacyRoute());
+
+  useEffect(() => {
+    const syncRoute = () => setShowPrivacy(checkPrivacyRoute());
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
+  if (showPrivacy) {
+    return (
+      <PrivacyPolicyView
+        onPlayGame={() => {
+          const cleanPath = window.location.pathname.replace(
+            /\/privacy(?:-policy)?(?:\.html)?\/?$/i,
+            '/',
+          );
+          window.history.replaceState(null, '', cleanPath || '/');
+          setShowPrivacy(false);
+        }}
+      />
+    );
+  }
+
+  return <GameScreen />;
+}
+
+function GameScreen() {
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<CityGameEngine | null>(null);
   const toastTimerRef = useRef<number | null>(null);
