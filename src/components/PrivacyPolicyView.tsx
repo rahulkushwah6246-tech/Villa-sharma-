@@ -4,7 +4,7 @@ interface PrivacyPolicyViewProps {
 
 export function PrivacyPolicyView({ onPlayGame }: PrivacyPolicyViewProps) {
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto touch-auto select-text bg-[#0f172a] px-4 py-8 text-slate-200">
+    <div className="pointer-events-auto fixed inset-0 z-50 overflow-y-auto touch-auto select-text bg-[#0f172a] px-4 py-8 text-slate-200">
       <main className="mx-auto max-w-3xl rounded-2xl border border-slate-700/80 bg-slate-800/95 p-6 shadow-2xl sm:p-8">
         <h1 className="text-2xl font-bold text-white sm:text-3xl">
           Privacy Policy — Villa Sharma - Open World Adventure

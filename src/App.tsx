@@ -10,6 +10,7 @@ import {
   Moon,
   Package,
   PackageCheck,
+  ShieldCheck,
   Sun,
   Volume2,
   VolumeX,
@@ -151,6 +152,7 @@ function GameScreen() {
   const [audioOn, setAudioOn] = useState(true);
   const [phoneOpen, setPhoneOpen] = useState(false);
   const [cityModal, setCityModal] = useState<CityModalKind | null>(null);
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
   const [cashFloat, setCashFloat] = useState<{ seq: number; delta: number } | null>(null);
 
@@ -196,8 +198,8 @@ function GameScreen() {
 
   // Pause keyboard driving inputs while any modal is open
   useEffect(() => {
-    engineRef.current?.setPhoneOpen(phoneOpen || cityModal !== null);
-  }, [phoneOpen, cityModal]);
+    engineRef.current?.setPhoneOpen(phoneOpen || cityModal !== null || privacyModalOpen);
+  }, [phoneOpen, cityModal, privacyModalOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -580,6 +582,18 @@ function GameScreen() {
               <VolumeX className="h-4 w-4 text-slate-400" />
             )}
           </button>
+
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => setPrivacyModalOpen(true)}
+            title="Privacy Policy"
+            className="flex h-8 items-center gap-1 rounded-lg border border-white/20 bg-[#0f161d]/88 px-2 font-display text-[10px] font-bold text-slate-200 shadow-md transition-colors hover:bg-[#192530] active:scale-95"
+            aria-label="Open Privacy Policy"
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-sky-400" />
+            <span>Privacy</span>
+          </button>
         </div>
 
         {/* Row 4: Mission Log Panel */}
@@ -727,7 +741,15 @@ function GameScreen() {
         onCallChaiWali={handleCallChaiWali}
         onCallSharmaJi={handleCallSharmaJi}
         onStartVillaSprint={handleStartVillaSprint}
+        onOpenPrivacy={() => {
+          setPhoneOpen(false);
+          setPrivacyModalOpen(true);
+        }}
       />
+
+      {privacyModalOpen && (
+        <PrivacyPolicyView onPlayGame={() => setPrivacyModalOpen(false)} />
+      )}
     </main>
   );
 }

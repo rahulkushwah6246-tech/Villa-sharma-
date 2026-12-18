@@ -8,6 +8,7 @@ import {
   Hash,
   Phone,
   PhoneCall,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import type { CheatExecutionResult, MissionHudState, PurchaseResult } from '../game/types';
@@ -21,6 +22,7 @@ interface CheatPhoneModalProps {
   onCallChaiWali: () => PurchaseResult;
   onCallSharmaJi: () => PurchaseResult;
   onStartVillaSprint: () => PurchaseResult;
+  onOpenPrivacy?: () => void;
 }
 
 const KEYPAD_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
@@ -43,6 +45,7 @@ export function CheatPhoneModal({
   onCallChaiWali,
   onCallSharmaJi,
   onStartVillaSprint,
+  onOpenPrivacy,
 }: CheatPhoneModalProps) {
   const [tab, setTab] = useState<'missions' | 'dialer'>('missions');
   const [digits, setDigits] = useState('');
@@ -293,6 +296,17 @@ export function CheatPhoneModal({
                 </span>
               </button>
             </div>
+
+            {onOpenPrivacy && (
+              <button
+                type="button"
+                onClick={onOpenPrivacy}
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#111922] py-2 text-[11px] font-semibold text-slate-300 transition-colors hover:border-sky-500/50 hover:text-sky-300"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-sky-400" />
+                <span>Privacy Policy</span>
+              </button>
+            )}
           </div>
         ) : (
           <>
